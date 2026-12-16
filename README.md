@@ -4,7 +4,7 @@
 > plain-English requests, and has been tested only by playing it with a few people. This project was created for personal use, so expect rough edges, read the code before you
 > trust it with a world you can't lose, and keep your own backups.
 
-Play one persistent world with friends, stored encrypted on the owner's Google Drive. First player in becomes host; the world runs only while someone is on.
+Play one persistent world with friends, stored encrypted on the owner's Google Drive. First player in becomes the host; the world runs only while someone is on.
 
 ## Owner one-time setup
 1. Google Cloud Console: create a project, enable the **Google Drive API**.
@@ -17,7 +17,7 @@ Play one persistent world with friends, stored encrypted on the owner's Google D
 5. Send friends the invite code and (separately) the passcode.
 
 ## Friends
-Install this mod and e4mc (only the host needs e4mc, but anyone can become host). Multiplayer -> **Add World** -> paste invite + passcode.
+Install this mod and e4mc (only people expecting having to host need this). Multiplayer -> **Add World** -> paste invite + passcode.
 Then pick the world in the list and **Join World**.
 
 ## Google sign-in expired?
@@ -40,7 +40,7 @@ Testing status (7-day expiry), or the owner revoked the app's access.
   before opening the world, and a running host keeps checking that nobody else is also hosting.
 - The host autosaves to Drive (default every 10 minutes, `autosaveSeconds` in `config/tscatemfdh.json`) and on exit. Autosaves pause chunk
   writing for about a second to take a consistent copy, then upload in the background.
-- Host leaves: final upload, then the remaining players automatically elect a new host.
+- Host leaves: final upload, then the server automatically elects a new host from the remaining players.
 - If a save fails: the progress is kept on that computer as `<world> (unsaved)`, Drive is marked so the next host is told who has it, and the
   mod retries until it can upload (unless someone has since loaded an older version, in which case your copy stays as a singleplayer world).
 - Owner and, if enabled, other players keep a local singleplayer copy updated on every autosave ("Backup on autosave").
